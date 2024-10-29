@@ -20,3 +20,4 @@ Aufgabe speziell für Pattern-Projekte:
  
 ## Quellen: 
 - https://tom-collings.medium.com/controller-service-repository-16e29a4684e5
+- https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8257669
