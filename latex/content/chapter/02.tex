@@ -5,46 +5,99 @@
 Hier nochmal groben Aufbau beschreiben. 
 Und die 3 Level/Komponenten des Patterns beschreiben.
 
-Mit dem Diagramm bild.
+\begin{figure}[h]
+\centering
+\includegraphics[height=.8\textwidth]{UML.png}
+\caption{UML Class Diagramm des \ac{CSR}-Patterns}
+\label{UML}
+\end{figure}
+
+
+Wie man in \ref{MainBsp} sieht, erfordert die Anwendung dieses Patterns beim Start des Programms einen gewissen Initialisierungsaufwand. Dabei werden der Controller, der Service und das Repository instanziiert. In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können.
+
+\begin{lstlisting}[language=Go, caption=Main-Funktion Beispiel, label=MainBsp]
+	func main() {
+		// Setup entities
+		entityController := setupEntities()
+	
+		// Routes
+		routes.Get("/entities/:id", entityController.GetByID)
+	}
+
+	func setupEntities() *entity.Controller {
+		// Create a new repository
+		repo := entity.NewRepository()
+	
+		// Create a new service
+		service := entity.NewService(repo)
+	
+		// Create a new controller
+		controller := entity.NewController(service)
+	
+		return controller
+	}
+\end{lstlisting}
+
 
 \section{Controller}
 
-Hier wird anhand den Go Code-beispielen die einzelnen Komponenten beschrieben.
+Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. Der Controller verarbeitet HTTP-Anfragen, validiert Eingabedaten und gibt die Anfrage an die darunterliegende Service-Schicht weiter. Die Controller-Schicht enthält jedoch keine Geschäftslogik, sondern beschränkt sich auf die Aufgabe, Anfragen an die richtigen Services weiterzuleiten und die Antworten zu verarbeiten und zurückzugeben. Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.
 
-%title wird unter dem Bsp. abgedruckt
-%caption wird im Verzeichnis abgedruckt
-%label wird zum referenzieren benutzt, muss einzigartig sein.
-\begin{lstlisting}[caption=Code-Beispiel, label=Bsp.1]
-	public class HelloWorld {
-		public static void main (String[] args) {
-			// Ausgabe Hello World!
-			System.out.println("Hello World!");
+\begin{lstlisting}[language=Go, caption=Controller GetByID-Beispiel, label=ControllerBsp]
+	func (c *Controller) GetByID(ctx *fiber.Ctx) error {
+		id, err := strconv.Atoi(ctx.Params("id"))
+		if err != nil || id == 0 {
+			return ctx.Status(fiber.StatusBadRequest).SendString("id is required")
 		}
+	
+		entity, err := c.service.GetEntityByID(id)
+		if err != nil {
+			return ctx.Status(fiber.StatusNotFound).SendString(err.Error())
+		}
+	
+		return ctx.JSON(entity)
 	}
-	\end{lstlisting}
+\end{lstlisting}
+
+Wie man in \ref{ControllerBsp} sieht, wird in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese Verarbeitet - sprich in JSON umgewandelt - und zurückgegeben.
+
+In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden, in HTTP-Statuscodes umgewandelt und an an die Außenwelt zurückgegeben. 
 
 \section{Service}
 
-Beispiel für eine Tabelle: \ref{tabelle1}
 
-\begin{table}[h!]
-\begin{center}
-\begin{tabular}{ | m{5cm} | m{1cm}| m{1cm} | } 
-\hline
-cell1 dummy text dummy text dummy text& cell2 & cell3 \\ 
-\hline
-cell1 dummy text dummy text dummy text & cell5 & cell6 \\ 
-\hline
-cell7 & cell8 & cell9 \\ 
-\hline
-\end{tabular}
-\end{center}
-\caption{Test der Funktion der Tabelle und ihrer Darstellung}
-\label{tabelle1}
-\end{table}
+Die Service-Schicht ist das Herzstück der Geschäftslogik. Hier befinden sich alle Regeln, die bestimmen, wie Daten verarbeitet, modifiziert oder miteinander verknüpft werden. Die Service-Schicht kapselt die Geschäftslogik vollständig, was bedeutet, dass sie keine Details über die Benutzeroberfläche (wie im Controller) oder über die Datenspeicherung (wie in der Repository-Schicht) enthält. Wenn die Geschäftslogik Daten benötigt oder speichert, greift die Service-Schicht auf die Repository-Schicht zu, welche die Datenspeicherung und -abfrage übernimmt. Diese Struktur erlaubt es Entwicklern, Geschäftslogik unabhängig von anderen Aspekten der Anwendung zu entwickeln und zu testen.
+
+\begin{lstlisting}[language=Go, caption=Service GetByID-Beispiel, label=ServiceBsp]
+	func (s *Service) GetEntityByID(id int) (*Entity, error) {
+		entity, err := s.repo.GetByID(id)
+		if err != nil {
+			return nil, err
+		}
+
+		// Business logic
+
+		return entity, nil
+	}
+\end{lstlisting}
+
+Wie man in \ref{ServiceBsp} sieht, hat man in dieser Schicht keine direkte Möglichkeit mit der Außenwelt mittels HTTP zu kommunizieren. In diesem Beispiel wird die Datenabfrage an die Repository-Schicht abgeben. Mögliche Fehler werden wieder an die Controller-Schicht weitergegeben. Die gesamte Geschäftslogik wird in dieser Schicht abgehandelt. Dazu könnte beispielsweise ein Hinzufügen eines Timestamps oder das Validieren eines Wertes gehören. 
+
 
 \section{Repository}
+Die Repository-Schicht ist die unterste Schicht im CSR-Pattern und dient ausschließlich dem Datenzugriff. Sie kapselt die Details der Datenspeicherung und -abfrage, etwa durch CRUD-Operationen (Create, Read, Update, Delete) in einer Datenbank. Durch die Repository-Schicht wird sichergestellt, dass alle Zugriffe auf die Datenquelle standardisiert und von anderen Teilen der Anwendung getrennt sind. Sie stellt Methoden bereit, die der Service-Schicht ermöglichen, benötigte Daten zu speichern oder abzurufen, ohne dass der Service sich um die Implementierung dieser Operationen kümmern muss.
 
-Meine Lieblings Licence ist die \ac{AGPL}.
+\begin{lstlisting}[language=Go, caption=Repository GetByID-Beispiel, label=RepositoryBsp]
+	func (r *Repository) GetByID(id int) (*Entity, error) {
+		for _, entity := range r.entities {
+			if entity.ID == id {
+				return entity, nil
+			}
+		}
+	
+		return nil, fiber.NewError(fiber.StatusNotFound, "entity not found")
+	}
+\end{lstlisting}
 
-Zweite Erwähnung einer Abkürzung \ac{AGPL} (Erlärung wird nicht mehr angezeigt)
+Wie man in \ref{RepositoryBsp} sieht, wird in dieser Schicht nur die Datenabfrage durchgeführt. In diesem Beispiel wird eine einfache Schleife durchlaufen und das Element mit der passenden ID zurückgegeben. Sollte kein Element gefunden werden, wird ein Fehler zurückgegeben.
+Der Prozess soll beispielhaft als einfache Datenbank dienen. Natürlich kann er durch Abfragen von komplexeren Datenbanken wie PostgreSQL oder MongoDB ersetzt werden.
