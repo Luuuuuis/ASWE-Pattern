@@ -1,45 +1,32 @@
 %!TEX root = ../../main.tex
-
 \chapter{Vor- \& Nachteile}
 
 Auch vergleich mit anderen Patterns wie MVC oder MVVM.
 
 Insbesondere im Umfeld von Webservices und Microservices zeigt das \ac{CSR}-Pattern seine Stärken.  
 
-
 \section{Vorteile}
 
-Das \ac{CSR}-Pattern bietet durch seine klare Schitentrennung eine Reihe von Vorteilen:
+Das \ac{CSR}-Pattern bietet durch seine klare Schichtentrennung eine Reihe von Vorteilen:
 
-% Seperation of Concerns
-Zum einen wird der Code modularer und lesbarer, da jede Schicht eine spezifische Funktion erfüllt. Es ist eine klare "Seperation of Concerns" (dt. Trennung der Verantwortlichkeiten) gegeben.
-
-% Wartbarkeit und Erweiterbarkeit
-Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu warten und zu erweitern. Änderungen in der Geschäftslogik können beispielsweise in der Service-Schicht vorgenommen werden, ohne dass die Controller oder das Repository angepasst werden müssen.
-
-% Testbarkeit
-Ein weiterer Vorteil liegt in der Möglichkeit, jede Schicht isoliert zu testen, was den Entwicklungsprozess effizienter und die Codebasis robuster macht. Controller-Tests können beispielsweise die Antwortcodes und Rückgabewerte prüfen, während in der Service-Schicht Geschäftslogik getestet wird und Repository-Tests den Datenzugriff validieren.
-
-% Skalierbarkeit
-Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu skalieren. Die einzelnen Schichten können unabhängig voneinander skaliert werden, was insbesondere bei Microservices von Vorteil ist.
-
+\begin{description}
+    \item[Seperation of Concerns] Zum einen wird der Code modularer und lesbarer, da jede Schicht eine spezifische Funktion erfüllt. 
+    Es ist eine klare "Seperation of Concerns" (dt. Trennung der Verantwortlichkeiten) gegeben.
+    \item[Wartbarkeit und Erweiterbarkeit] Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu warten und zu erweitern.
+    Änderungen in der Geschäftslogik können beispielsweise in der Service-Schicht vorgenommen werden, ohne dass die Controller oder das Repository angepasst werden müssen.
+    \item[Effiziente Teststrategie] Ein weiterer Vorteil liegt in der Möglichkeit, jede Schicht isoliert zu testen, was den Entwicklungsprozess effizienter und die Codebasis robuster macht. 
+    Controller-Tests können beispielsweise die Antwortcodes und Rückgabewerte prüfen, während in der Service-Schicht Geschäftslogik getestet wird und Repository-Tests den Datenzugriff validieren.
+    \item[Skalierbarkeit] Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu skalieren. 
+    Die einzelnen Schichten können unabhängig voneinander skaliert werden, was insbesondere bei Microservices von Vorteil ist.
+\end{description}
 
 \section{Nachteile}
 
 Allerdings lassen sich auch einige Nachteile des \ac{CSR}-Patterns identifizieren:
 
-% Komplexität (Overhead)
-Die klare Trennung der Schichten kann zu einer erhöhten Komplexität führen, da die Kommunikation zwischen den Schichten verwaltet werden muss. Dies kann insbesondere bei kleinen Anwendungen als Overhead empfunden werden.
-
-% Abstraktion
-Die Abstraktion der Schichten kann auch dazu führen, dass Entwicklerinnen und Entwickler den Überblick verlieren und Schwierigkeiten haben, die Zusammenhänge zu verstehen. Dies kann insbesondere bei unerfahrenen Entwicklerinnen und Entwicklern zu Problemen führen.
-
-
-
-Manchmal braucht man Aufzählungen, die man in einzelnenen Punkten aufführt.
-\begin{itemize}
-\item Dies ist der erste Punkt, der aufgeführt wird.
-\item Dies ist der zweite Punkt, der aufgeführt wird. Manchmal will man auch etwas \textbf{fett} oder \textit{kursiv} oder \textbf{\textit{beides in Kombination}}  drucken.
-\item Dies ist der dritte Punkt, der aufgeführt wird.
-\end{itemize}
-
+\begin{description}
+    \item[Komplexität (Overhead)] Die klare Trennung der Schichten kann zu einer erhöhten Komplexität führen, da die Kommunikation zwischen den Schichten verwaltet werden muss.
+    Dies kann insbesondere bei kleinen Anwendungen als Overhead empfunden werden.
+    \item[Abstraktion] Die Abstraktion der Schichten kann auch dazu führen, dass Entwicklerinnen und Entwickler den Überblick verlieren und Schwierigkeiten haben, die Zusammenhänge zu verstehen.
+    Dies kann insbesondere bei unerfahrenen Entwicklerinnen und Entwicklern zu Problemen führen.
+\end{description}
