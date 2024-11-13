@@ -1,22 +1,20 @@
 %!TEX root = ../../main.tex
 \chapter{Pattern Aufbau}
 
-Hier nochmal groben Aufbau beschreiben. 
-Und die 3 Level/Komponenten des Patterns beschreiben.
-
 \begin{figure}[h]
 	\centering
 	\includegraphics[height=.8\textwidth]{UML.png}
 	\caption{UML Class Diagramm des \ac{CSR}-Patterns}
-	\label{UML}
+	\label{UML_Pattern}
 \end{figure}
 
 
-Wie man in \ref{MainBsp} sieht, erfordert die Anwendung dieses Patterns beim Start des Programms einen gewissen Initialisierungsaufwand. 
-Dabei werden der Controller, der Service und das Repository instanziiert. 
-In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können.
+Wie man in Abbildung \ref{UML_Pattern} sieht, erfordert Anwendungen, die dieses Patterns impelmentieren, beim Start des Programms einen gewissen Initialisierungsaufwand. In der Main-Klasse wird die Funktion \texttt{setupEntities()} aufgerufen, die in Listing \ref{MainBsp} beschrieben wird.
+In diesem Setup werden die Entities der Controller, der Service und das Repository instanziiert. 
 
-\begin{lstlisting}[language=Go, caption=Main-Funktion Beispiel, label=MainBsp]
+In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können. Oft sind dies REST-API-Endpunkte, die in der Controller-Klasse definiert sind.
+
+\begin{lstlisting}[language=Go, caption=Main-Funktion Quelltext Beispiel, label=MainBsp, float=htbp]
 func main() {
 	// Setup entities
 	entityController := setupEntities()
@@ -64,7 +62,7 @@ func (c *Controller) GetByID(ctx *fiber.Ctx) error {
 }
 \end{lstlisting}
 
-Wie man in \ref{ControllerBsp} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. 
+Wie man in Listing \ref{ControllerBsp} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. 
 Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet, in diesem Beispiel also in JSON umgewandelt und dann als Antwort der Anfrage zurückgegeben.
 
 In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an die Außenwelt zurückgegeben. 
@@ -92,7 +90,7 @@ func (s *Service) GetEntityByID(id int) (*Entity, error) {
 }
 \end{lstlisting}
 
-Wie man in \ref{ServiceBsp} sieht, hat man in dieser Schicht keine direkte Möglichkeit mit der Außenwelt mittels HTTP oder auf andere Weisen zu kommunizieren. 
+Wie man in Listing \ref{ServiceBsp} sieht, hat man in dieser Schicht keine direkte Möglichkeit mit der Außenwelt mittels HTTP oder auf andere Weisen zu kommunizieren. 
 In diesem Beispiel wird die Datenabfrage an die Repository-Schicht abgeben. 
 Mögliche Fehler werden an die Controller-Schicht weitergegeben. 
 Die gesamte Geschäftslogik wird in dieser Schicht abgehandelt. 
@@ -116,7 +114,7 @@ func (r *Repository) GetByID(id int) (*Entity, error) {
 }
 \end{lstlisting}
 
-Wie man in \ref{RepositoryBsp} sieht, wird in dieser Schicht nur die Datenabfrage durchgeführt. 
+Wie man in Listing \ref{RepositoryBsp} sieht, wird in dieser Schicht nur die Datenabfrage durchgeführt. 
 In diesem Beispiel wird eine einfache Schleife durchlaufen und das Element mit der passenden ID zurückgegeben. 
 Sollte kein Element gefunden werden, wird ein Fehler zurückgegeben.
 Der Prozess soll beispielhaft als einfache Datenbank dienen. 
