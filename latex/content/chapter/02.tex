@@ -43,6 +43,7 @@ func setupEntities() *entity.Controller {
 Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. 
 Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. 
 Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. 
+Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück. \cite{lalanda_shared_nodate}
 Die Controller-Schicht enthält jedoch keine Geschäftslogik, sondern beschränkt sich auf die Aufgabe, Anfragen an die richtigen Services weiterzuleiten und die Antworten zu verarbeiten und dann an den Client zurückzugeben. 
 Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.
 
@@ -68,7 +69,6 @@ Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet
 In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an die Außenwelt zurückgegeben. 
 
 \section{Service}
-
 
 Die Service-Schicht enthält die gesamte Geschäftslogik der Anwendung. 
 Hier befinden sich alle Regeln, die bestimmen, wie Daten verarbeitet, modifiziert oder miteinander verknüpft werden. 
@@ -99,7 +99,7 @@ Dazu könnte beispielsweise das Hinzufügen eines Timestamps oder das Validieren
 \section{Repository}
 Die Repository-Schicht ist die unterste Schicht im CSR-Pattern und dient ausschließlich dem Datenzugriff. 
 Sie kapselt die Details der Datenspeicherung und -abfrage, etwa durch CRUD-Operationen (Create, Read, Update, Delete) in einer Datenbank. 
-Durch die Repository-Schicht wird sichergestellt, dass alle Zugriffe auf die Datenquelle standardisiert und von anderen Teilen der Anwendung getrennt sind. 
+Durch die Repository-Schicht wird sichergestellt, dass alle Zugriffe auf die Datenquelle standardisiert und von anderen Teilen der Anwendung getrennt sind. \cite{lalanda_shared_nodate}
 Sie stellt Methoden bereit, die der Service-Schicht ermöglichen, benötigte Daten zu speichern oder abzurufen, ohne dass der Service sich um die Implementierung dieser Operationen kümmern muss.
 
 \begin{lstlisting}[language=Go, caption=Repository GetByID-Beispiel, label=RepositoryBsp]
