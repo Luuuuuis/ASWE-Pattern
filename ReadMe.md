@@ -17,6 +17,17 @@ Aufgabe speziell für Pattern-Projekte:
  - Pattern vs. andere Pattern bzw. welche Pattern sind verwandt
  - Programm- bzw. Code-Beispiel für die Verwendung des Patterns in einer Programmiersprache
  - Quellenarbeit nicht vergessen
+
+ ## ToDo
+
+- [ ] Schriftart Sans Serif?
+- [ ] Links Farbe?
+- [ ] Verzeichnisse Zusammen auf eine Seite?
+- [ ] Abstraktes Code Beispiel ganz in Anhang?
+- [ ] Abstract
+- [ ] Tabellenverzeichnis streichen
+- [ ] Code Listing nicht Splitten bei Seiten Umbruch
+- [ ] Vergleich mit anderen Patterns
  
 ## Quellen: 
 - https://tom-collings.medium.com/controller-service-repository-16e29a4684e5

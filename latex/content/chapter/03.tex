@@ -16,8 +16,6 @@ Das \ac{CSR}-Pattern bietet durch seine klare Schichtentrennung eine Reihe von V
     Änderungen in der Geschäftslogik können beispielsweise in der Service-Schicht vorgenommen werden, ohne dass die Controller oder das Repository angepasst werden müssen.
     \item[Effiziente Teststrategie] Ein weiterer Vorteil liegt in der Möglichkeit, jede Schicht isoliert zu testen, was den Entwicklungsprozess effizienter und die Codebasis robuster macht. 
     Controller-Tests können beispielsweise die Antwortcodes und Rückgabewerte prüfen, während in der Service-Schicht Geschäftslogik getestet wird und Repository-Tests den Datenzugriff validieren.
-    \item[Skalierbarkeit] Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu skalieren. 
-    Die einzelnen Schichten können unabhängig voneinander skaliert werden, was insbesondere bei Microservices von Vorteil ist.
 \end{description}
 
 \section{Nachteile}
@@ -25,7 +23,7 @@ Das \ac{CSR}-Pattern bietet durch seine klare Schichtentrennung eine Reihe von V
 Allerdings lassen sich auch einige Nachteile des \ac{CSR}-Patterns identifizieren:
 
 \begin{description}
-    \item[Komplexität (Overhead)] Die klare Trennung der Schichten kann zu einer erhöhten Komplexität führen, da die Kommunikation zwischen den Schichten verwaltet werden muss.
+    \item[Komplexität (Overhead)] Die klare Trennung der Schichten kann zu einer erhöhten Komplexität führen, da die Schichten zusätzlich untereinander Interagieren müssen.
     Dies kann insbesondere bei kleinen Anwendungen als Overhead empfunden werden.
     \item[Abstraktion] Die Abstraktion der Schichten kann auch dazu führen, dass Entwicklerinnen und Entwickler den Überblick verlieren und Schwierigkeiten haben, die Zusammenhänge zu verstehen.
     Dies kann insbesondere bei unerfahrenen Entwicklerinnen und Entwicklern zu Problemen führen.
