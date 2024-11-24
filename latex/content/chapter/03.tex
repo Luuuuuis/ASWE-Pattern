@@ -1,7 +1,32 @@
 %!TEX root = ../../main.tex
 \chapter{Vor- \& Nachteile}
 
-Auch vergleich mit anderen Patterns wie MVC oder MVVM.
+Das \ac{CSR}-Pattern ähnelt in seinem Aufbau auch weiteren Patterns wie dem \ac{MVC}- und \ac{DDD}-Pattern.
+Alle drei Patterns teilen die Anwendung in verschiedene Schichten auf, um die Komplexität zu reduzieren und die Wartbarkeit zu erhöhen.
+Das \ac{CSR}-Pattern fokussiert sich dabei auf die Trennung der Anwendungslogik in ihre drei Hauptbestandteile: Interaktionen, Geschäftslogik und Datenzugriff.
+Im Vergleich dazu trennt das \ac{MVC}-Pattern die Anwendung in eine Schicht für die Präsentation, eine Schicht für die Anwendungslogik und die letzte für Datenmodelle. \cite{deacon_model-view-controller_2009}
+Das \ac{DDD}-Pattern hingegen fokussiert sich auf die Trennung der Anwendung in verschiedene Domänenobjekte, welche jeweils eine eigene Entität darstellen. \cite{martin_clean_2018}
+
+Auch wenn alle drei Patterns die Anwendung in kleinere Einheiten aufteilen, erfolgt die Trennung in unterschiedlichen Dimensionen.
+\ac{MVC} strukturiert die gesamte Anwendung, während \ac{CSR} sich auf die Anwendungslogik fokussiert.
+\ac{DDD} hingegen trennt die Anwendung in allen Ebenen in verschiedene Domänenobjekte auf, die jeweils eine eigene Entität darstellen.
+
+Theoretisch lassen sich alle drei Pattern in einer Anwendung kombinieren, um die Vorteile der jeweiligen Patterns zu nutzen.
+Eine solche Kombination kann jedoch zu einer erhöhten Komplexität führen und sollte daher nur in Betracht gezogen werden, wenn die Anwendung sehr groß und komplex ist, da sonst der Pattern-Overhead zu groß wird.
+In Abbildung \ref{fig:patterns} sind die drei Patterns im Vergleich dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/CSR interaction MVC DDD.png}
+    \caption{Interaktion der Patterns \ac{CSR}, \ac{MVC} und \ac{DDD} in einer Anwendung}
+    \label{fig:patterns}
+\end{figure}
+
+Das \ac{MVC}-Pattern legt eine generelle strukturierung vor, in welche sich die anderen zwei Patterns einfügen können.
+Durch \ac{DDD} werden alle möglichen Entitäten und deren Beziehungen definiert, während \ac{CSR} die Anwendungslogik der Entitäten aufteilt.
+
+Die größten Probleme der \ac{MVC}- und \ac{DDD}-Patterns sind dabei die Gefahr, dass der Controller durch zu viel Geschäftslogik überladen wird oder eine Übermodellierung der Domäne stattfindet.
+Das \ac{CSR}-Pattern löst diese Probleme, indem es die Anwendungslogik auftrennt und eine vordefinierte Trennung der Schichten vorgibt.
 
 Insbesondere im Umfeld von Webservices und Microservices zeigt das \ac{CSR}-Pattern seine Stärken.  
 
