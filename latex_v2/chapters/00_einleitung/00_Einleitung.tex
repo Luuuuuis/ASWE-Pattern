@@ -1,0 +1,12 @@
+\section{Einleitung} \label{sec:einleitung}
+ 
+Das \ac{CSR}-Pattern ist ein etabliertes Architektur-Pattern, das in der Entwicklung verschiedener Anwendungen Verwendung findet. Hauptsächlich wird es in Webanwendungen, Microservices und \ac{API}s eingesetzt, wie beispielsweise mit Spring Boot, Express.js oder Fiber. \cite[vgl.]{collings:2021}
+
+Das \ac{SoC}-Paradigma stellt ein grundlegendes Prinzip in der Softwareentwicklung dar, welches besagt, dass ein Programm in verschiedene, voneinander unabhängige Teile aufgeteilt werden sollte. Jeder dieser Teile sollte eine spezifische Aufgabe erfüllen und sich nicht in die Aufgaben der anderen Teile einmischen. Es sorgt für eine klare Trennung der Verantwortlichkeiten und gewährleistet, dass der Code modular und wartbar bleibt. \cite[vgl.]{laplante:2007}
+
+Das \ac{CSR}-Pattern teilt eine Anwendung in drei spezifische Schichten auf: die Controller-Schicht, die Service-Schicht und die Repository-Schicht. Jede dieser Schichten erfüllt eine eigene Aufgabe, wodurch eine strikte \ac{SoC} gewährleistet wird. Dies führt zu einer übersichtlicheren Struktur, erleichtert die Wartung und ermöglicht eine effiziente Teststrategie. \cite[vgl.]{collings:2021}
+So wird die von Robert C. Martin beschriebene Aufteilung eines Systems in drei Komponenten (User Interface, Business Regeln und Datenbank) umgesetzt. \cite[vgl. ch. 25 ]{martin_clean_2018}
+
+Dabei gibt es für jede verschiedene Entität der Anwendung jeweils eine eigene Implementierung der drei Schichten.
+Dies sorgt für eine klare Trennung nach dem Single-Responsibility-Prinzip, was bedeutet, dass für jeden Aktor welcher mit der Anwendung Interagiert genau ein Modul verantwortlich ist. \cite[vgl. ch. 7]{martin_clean_2018}
+Um auf Daten von anderen Entitäten kann der jeweilige Service auf die Repository-Schicht oder wenn nötig die Service-Schicht der anderen Entität zugreifen.

@@ -1,0 +1,96 @@
+\documentclass[12pt, titlepage, a4paper]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english, ngerman]{babel}
+\usepackage[a4paper,
+    lmargin={2.8cm},
+    rmargin={2.8cm},
+    tmargin={2.5cm},
+    bmargin={2.5cm},
+    lines={45},
+    headsep=\baselineskip,
+    footskip=\baselineskip]{geometry}
+\usepackage{graphicx}
+\usepackage{scrlayer-scrpage}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{helvet}
+\usepackage{wrapfig}
+\usepackage[numbers]{natbib}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{acronym}
+
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\listoflistingscaption}{Textmarkenverzeichnis}
+
+\setlength{\footskip}{10mm}
+
+% Kopf- und Fußzeile
+\chead{ASWE Pattern}
+\cofoot{Tim Klement \& Luis Bros}
+\rofoot{Seite \pagemark}
+\lofoot{\today}
+
+\KOMAoptions{
+   headsepline = true,
+   footsepline = true,
+   plainfootsepline = true,
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% PDF Einstellungen
+\hypersetup{
+    pdftitle={ASWE-CSR-Pattern},
+    pdfauthor={Tim Lucas Klement, Luis Bros},
+    pdfpagemode=FullScreen,
+}
+
+\captionsetup{font={sf}}
+
+\begin{document}
+
+\input{structure/title.tex}
+\newpage
+
+\input{structure/sperrvermerk.tex}
+\thispagestyle{empty}
+\newpage
+
+\input{structure/erklaerung.tex}
+\thispagestyle{empty}
+\newpage
+
+\input{structure/abstract.tex}
+\thispagestyle{empty}
+\newpage
+
+\listoffigures
+\listoflistings
+\listoftables
+\thispagestyle{empty}
+\newpage
+
+\input{structure/acronyms.tex}
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+\input{chapters/00_einleitung/00_Einleitung.tex}
+\input{chapters/01_aufbau/00_Aufbau.tex}
+\input{chapters/02_VorNachteile/00_VorNachteile.tex}
+
+% \input{chapters/0X_Anhang/00_Anhang.tex}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{literatur.bib}
+
+\end{document}

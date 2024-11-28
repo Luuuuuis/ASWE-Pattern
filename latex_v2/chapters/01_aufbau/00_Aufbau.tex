@@ -1,0 +1,46 @@
+\section{Pattern Aufbau}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[height=.8\textwidth]{resources/UML.png}
+	\caption{UML Class Diagramm des \ac{CSR}-Patterns}
+	\label{UML_Pattern}
+\end{figure}
+
+
+Wie man in Abbildung \ref{UML_Pattern} sieht, erfordert Anwendungen, die dieses Patterns impelmentieren, beim Start des Programms einen gewissen Initialisierungsaufwand. In der Main-Klasse wird die Funktion \texttt{setupEntities()} aufgerufen, die in Listing \ref{listing:MainCode} beschrieben wird.
+In diesem Setup werden die Entities der Controller, der Service und das Repository instanziiert. 
+
+In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können. Oft sind dies REST-API-Endpunkte, die in der Controller-Klasse definiert sind.
+
+\begin{listing}[ht]
+\begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
+func main() {
+	// Setup entities
+	entityController := setupEntities()
+
+	// Routes
+	routes.Get("/entities/:id", 
+		entityController.GetByID)
+}
+
+func setupEntities() *entity.Controller {
+	// Create a new repository
+	repo := entity.NewRepository()
+
+	// Create a new service
+	service := entity.NewService(repo)
+
+	// Create a new controller
+	controller := entity.NewController(service)
+
+	return controller
+}
+\end{minted}
+\caption{Initialisierung der Entities}
+\label{listing:MainCode}
+\end{listing}
+
+\input{chapters/01_aufbau/01_Controller.tex}
+\input{chapters/01_aufbau/02_Service.tex}
+\input{chapters/01_aufbau/03_Repository.tex}

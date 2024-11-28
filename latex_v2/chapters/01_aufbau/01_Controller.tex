@@ -1,0 +1,35 @@
+\subsection{Controller}
+
+Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. 
+Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. 
+Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. 
+Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück. \cite{lalanda_shared_nodate}
+Die Controller-Schicht enthält jedoch keine Geschäftslogik, sondern beschränkt sich auf die Aufgabe, Anfragen an die richtigen Services weiterzuleiten und die Antworten zu verarbeiten und dann an den Client zurückzugeben. 
+Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.
+
+\begin{listing}[ht]
+\begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
+func (c *Controller) GetByID(ctx *fiber.Ctx) error {
+	id, err := strconv.Atoi(ctx.Params("id"))
+	if err != nil || id == 0 {
+		return ctx.Status(fiber.StatusBadRequest)
+			.SendString("id is required")
+	}
+
+	entity, err := c.service.GetEntityByID(id)
+	if err != nil {
+		return ctx.Status(fiber.StatusNotFound)
+			.SendString(err.Error())
+	}
+
+	return ctx.JSON(entity)
+}
+\end{minted}
+\caption{Beispielimplementierung eines Controllers}
+\label{listing:ControllerCode}
+\end{listing}
+
+Wie man in Listing \ref{listing:ControllerCode} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. 
+Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet, in diesem Beispiel also in JSON umgewandelt und dann als Antwort der Anfrage zurückgegeben.
+
+In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an die Außenwelt zurückgegeben. 
