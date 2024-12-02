@@ -4,7 +4,7 @@ Sie kapselt die Details der Datenspeicherung und -abfrage, etwa durch CRUD-Opera
 Durch die Repository-Schicht wird sichergestellt, dass alle Zugriffe auf die Datenquelle standardisiert und von anderen Teilen der Anwendung getrennt sind. \cite{lalanda_shared_nodate}
 Sie stellt Methoden bereit, die der Service-Schicht ermöglichen, benötigte Daten zu speichern oder abzurufen, ohne dass der Service sich um die Implementierung dieser Operationen kümmern muss.
 
-\begin{listing}[ht]
+\begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
 func (r *Repository) GetByID(id int) (*Entity, error) {
 	for _, entity := range r.entities {

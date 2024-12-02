@@ -1,6 +1,6 @@
 \section{Pattern Aufbau}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 	\centering
 	\includegraphics[height=.8\textwidth]{resources/UML.png}
 	\caption{UML Class Diagramm des \ac{CSR}-Patterns}
@@ -13,7 +13,7 @@ In diesem Setup werden die Entities der Controller, der Service und das Reposito
 
 In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können. Oft sind dies REST-API-Endpunkte, die in der Controller-Klasse definiert sind.
 
-\begin{listing}[ht]
+\begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
 func main() {
 	// Setup entities

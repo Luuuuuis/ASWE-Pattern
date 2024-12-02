@@ -7,7 +7,7 @@ Wenn die Geschäftslogik Daten benötigt oder speichert, greift die Service-Schi
 Diese Struktur erlaubt es Entwicklern, Geschäftslogik unabhängig von anderen Aspekten der Anwendung zu entwickeln und zu testen.
 So kann beispielsweise auch die Repository-Schicht ausgetauscht werden, ohne dass die Service-Schicht beeinflusst wird.
 
-\begin{listing}[ht]
+\begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
 func (s *Service) GetEntityByID(id int) (*Entity, error) {
 	entity, err := s.repo.GetByID(id)

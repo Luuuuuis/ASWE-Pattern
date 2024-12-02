@@ -58,9 +58,9 @@
 \input{structure/title.tex}
 \newpage
 
-\input{structure/sperrvermerk.tex}
-\thispagestyle{empty}
-\newpage
+% \input{structure/sperrvermerk.tex}
+% \thispagestyle{empty}
+% \newpage
 
 \input{structure/erklaerung.tex}
 \thispagestyle{empty}
@@ -72,7 +72,7 @@
 
 \listoffigures
 \listoflistings
-\listoftables
+% \listoftables
 \thispagestyle{empty}
 \newpage
 
@@ -84,12 +84,15 @@
 \thispagestyle{empty}
 \newpage
 
+\setcounter{page}{1}
+
 \input{chapters/00_einleitung/00_Einleitung.tex}
 \input{chapters/01_aufbau/00_Aufbau.tex}
 \input{chapters/02_VorNachteile/00_VorNachteile.tex}
 
 % \input{chapters/0X_Anhang/00_Anhang.tex}
 
+\newpage
 \bibliographystyle{IEEEtranN}
 \bibliography{literatur.bib}
 
