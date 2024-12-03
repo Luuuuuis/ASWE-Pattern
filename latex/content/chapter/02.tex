@@ -45,7 +45,7 @@ Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktio
 Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. 
 Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück. \cite{lalanda_shared_nodate}
 Die Controller-Schicht enthält jedoch keine Geschäftslogik, sondern beschränkt sich auf die Aufgabe, Anfragen an die richtigen Services weiterzuleiten und die Antworten zu verarbeiten und dann an den Client zurückzugeben. 
-Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.
+Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat. \cite{collings:2021}
 
 \begin{lstlisting}[language=Go, caption=Controller GetByID-Beispiel, label=ControllerBsp]
 func (c *Controller) GetByID(ctx *fiber.Ctx) error {

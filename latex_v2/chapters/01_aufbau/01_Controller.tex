@@ -1,11 +1,8 @@
 \subsection{Controller}
 
-Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. 
-Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. 
-Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. 
-Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück. \cite{lalanda_shared_nodate}
-Die Controller-Schicht enthält jedoch keine Geschäftslogik, sondern beschränkt sich auf die Aufgabe, Anfragen an die richtigen Services weiterzuleiten und die Antworten zu verarbeiten und dann an den Client zurückzugeben. 
-Durch diese Rolle kann der Controller leicht angepasst werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.
+Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück. \cite{lalanda_shared_nodate}
+
+Da  die Controller-Schicht keine Geschäftslogik enthält und sich auf die Weiterleitung von Anfragen an die richtigen Services beschränkt, kann sie leicht angepasst werden. Controller können durch eine andere Implementierung ersetzt werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.\cite{lalanda_shared_nodate}
 
 \begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
@@ -29,7 +26,6 @@ func (c *Controller) GetByID(ctx *fiber.Ctx) error {
 \label{listing:ControllerCode}
 \end{listing}
 
-Wie man in Listing \ref{listing:ControllerCode} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. 
-Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet, in diesem Beispiel also in JSON umgewandelt und dann als Antwort der Anfrage zurückgegeben.
+Wie man in Listing \ref{listing:ControllerCode} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet und dann als Antwort der Anfrage zurückgegeben. In diesem Beispiel wird das Entity aus der Service-Schit in JSON umgewandelt.
 
-In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an die Außenwelt zurückgegeben. 
+In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an den Client zurückgegeben. 

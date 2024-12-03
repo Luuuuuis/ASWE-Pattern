@@ -8,10 +8,10 @@
 \end{figure}
 
 
-Wie man in Abbildung \ref{UML_Pattern} sieht, erfordert Anwendungen, die dieses Patterns impelmentieren, beim Start des Programms einen gewissen Initialisierungsaufwand. In der Main-Klasse wird die Funktion \texttt{setupEntities()} aufgerufen, die in Listing \ref{listing:MainCode} beschrieben wird.
-In diesem Setup werden die Entities der Controller, der Service und das Repository instanziiert. 
+Wie man in Abbildung \ref{UML_Pattern} sieht, erfordern Anwendungen, die dieses Pattern implementieren, beim Start des Programms einen gewissen Initialisierungsaufwand. In der Main-Klasse wird die Funktion \texttt{setupEntities()} aufgerufen, die in Listing \ref{listing:MainCode} beschrieben wird.
+In diesem Setup werden die Entities des Controllers, des Services und des Repository's instanziiert. 
 
-In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können. Oft sind dies REST-API-Endpunkte, die in der Controller-Klasse definiert sind.
+In der Main-Funktion wird anschließend nur noch der Controller benötigt, um die nach außen gerichteten Funktionen aufrufen zu können. Die öffentlichen REST-API-Endpunkte werden in der Main-Klasse über den Router definiert.
 
 \begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}

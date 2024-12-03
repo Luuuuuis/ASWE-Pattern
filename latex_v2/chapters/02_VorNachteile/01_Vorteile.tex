@@ -1,12 +1,10 @@
 \subsection{Vorteile}
 
-Das \ac{CSR}-Pattern bietet durch seine klare Schichtentrennung eine Reihe von Vorteilen:
+Das \ac{CSR}-Pattern bietet durch seine klare Schichtentrennung eine Reihe von Vorteilen: \cite{collings:2021}
 
 \begin{description}
-    \item[Seperation of Concerns] Zum einen wird der Code modularer und lesbarer, da jede Schicht eine spezifische Funktion erfüllt. 
-    Es ist eine klare \ac{SoC} (dt. Trennung der Verantwortlichkeiten) gegeben.
-    \item[Wartbarkeit und Erweiterbarkeit] Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu warten und zu erweitern.
-    Änderungen in der Geschäftslogik können beispielsweise in der Service-Schicht vorgenommen werden, ohne dass die Controller oder das Repository angepasst werden müssen.
-    \item[Effiziente Teststrategie] Ein weiterer Vorteil liegt in der Möglichkeit, jede Schicht isoliert zu testen, was den Entwicklungsprozess effizienter und die Codebasis robuster macht. 
-    Controller-Tests können beispielsweise die Antwortcodes und Rückgabewerte prüfen, während in der Service-Schicht Geschäftslogik getestet wird und Repository-Tests den Datenzugriff validieren.
+    \item[Seperation of Concerns] Zum einen wird der Code modularer und lesbarer, da jede Schicht eine spezifische Funktion erfüllt. Es ist eine klare \ac{SoC} (dt. Trennung der Verantwortlichkeiten) gegeben.
+    \item[Wartbarkeit und Erweiterbarkeit] Durch die klare Trennung der Schichten ist es auch einfacher, die Anwendung zu warten und zu erweitern. Änderungen in der Geschäftslogik können beispielsweise in der Service-Schicht vorgenommen werden, ohne dass die Controller oder das Repository angepasst werden müssen.
+    \item[Effiziente Teststrategie] Ein weiterer Vorteil liegt in der Möglichkeit, jede Schicht isoliert zu testen, was den Entwicklungsprozess effizienter und die Codebasis robuster macht. Controller-Tests können beispielsweise die Antwortcodes und Rückgabewerte prüfen, während in der Service-Schicht Geschäftslogik getestet wird und Repository-Tests den Datenzugriff validieren. 
 \end{description}
+

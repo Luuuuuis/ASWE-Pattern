@@ -1,11 +1,6 @@
 \subsection{Service}
 
-Die Service-Schicht enthält die gesamte Geschäftslogik der Anwendung. 
-Hier befinden sich alle Regeln, die bestimmen, wie Daten verarbeitet, modifiziert oder miteinander verknüpft werden. 
-Die Service-Schicht kapselt die Geschäftslogik vollständig, was bedeutet, dass sie keine Details über die Benutzeroberfläche (wie im Controller) oder über die Interaktion mit der Datenquelle (wie in der Repository-Schicht) kennt und enthält. 
-Wenn die Geschäftslogik Daten benötigt oder speichert, greift die Service-Schicht auf die Repository-Schicht zu, welche die Datenspeicherung und -abfrage übernimmt. 
-Diese Struktur erlaubt es Entwicklern, Geschäftslogik unabhängig von anderen Aspekten der Anwendung zu entwickeln und zu testen.
-So kann beispielsweise auch die Repository-Schicht ausgetauscht werden, ohne dass die Service-Schicht beeinflusst wird.
+Die Service-Schicht enthält die gesamte Geschäftslogik der Anwendung, welche beispielsweise das Hinzufügen eines Timestamps oder das Auslösen einer Aktion umfassen kann. Hier befinden sich alle Regeln, die bestimmen, wie Daten verarbeitet, modifiziert oder miteinander verknüpft werden.  Die Service-Schicht kapselt die Geschäftslogik vollständig ab, was bedeutet, dass sie keine Details über die Benutzeroberfläche (wie im Controller) oder über die Interaktion mit der Datenquelle (wie in der Repository-Schicht) enthält. Wenn die Geschäftslogik weitere Daten benötigt oder speichern soll, greift die Service-Schicht auf die Repository-Schicht zu, welche die Datenspeicherung und -abfrage übernimmt. Diese Struktur erlaubt es Entwicklern, Geschäftslogik unabhängig von anderen Aspekten der Anwendung zu entwickeln und zu testen. So kann beispielsweise auch die Repository-Schicht ausgetauscht werden, ohne dass die Service-Schicht beeinflusst wird oder verändert werden muss. \cite{collings:2021}
 
 \begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
@@ -24,8 +19,4 @@ func (s *Service) GetEntityByID(id int) (*Entity, error) {
 \label{listing:ServiceCode}
 \end{listing}
 
-Wie man in Listing \ref{listing:ServiceCode} sieht, hat man in dieser Schicht keine direkte Möglichkeit mit der Außenwelt mittels HTTP oder auf andere Weisen zu kommunizieren. 
-In diesem Beispiel wird die Datenabfrage an die Repository-Schicht abgeben. 
-Mögliche Fehler werden an die Controller-Schicht weitergegeben. 
-Die gesamte Geschäftslogik wird in dieser Schicht abgehandelt. 
-Dazu könnte beispielsweise das Hinzufügen eines Timestamps oder das Validieren eines Wertes gehören. 
+Wie in Listing \ref{listing:ServiceCode} ersichtlich ist, bietet die Service-Schicht keine direkte Möglichkeit zur Kommunikation mit der Außenwelt, sei es über HTTP oder andere Weisen. Die Datenabfrage wird vollständig an die Repository-Schicht übertragen, während mögliche Fehler an die Controller-Schicht weitergeleitet werden.
