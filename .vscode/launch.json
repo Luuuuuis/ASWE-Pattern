@@ -10,6 +10,13 @@
       "request": "launch",
       "mode": "auto",
       "program": "${workspaceFolder}/codeExample/main.go"
+    },
+    {
+      "name": "Debug Profile",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/codeExample/main.go"
     }
   ]
 }

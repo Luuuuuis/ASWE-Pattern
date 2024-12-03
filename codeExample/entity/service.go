@@ -11,12 +11,13 @@ func NewService(repository *Repository) *Service {
 }
 
 func (s *Service) CreateEntity(entity *Entity) error {
+	// Business logic
+	print("Doing Business Logic")
+
 	err := s.repo.Add(entity)
 	if err != nil {
 		return err
 	}
-
-	// Business logic
 
 	return nil
 }
