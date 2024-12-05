@@ -26,6 +26,6 @@ func (c *Controller) GetByID(ctx *fiber.Ctx) error {
 \label{listing:ControllerCode}
 \end{listing}
 
-Wie man in Listing \ref{listing:ControllerCode} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet und dann als Antwort der Anfrage zurückgegeben. In diesem Beispiel wird das Entity aus der Service-Schit in JSON umgewandelt.
+Wie man in Listing \ref{listing:ControllerCode} sieht, werden in der Funktion ausschließlich die Eingabedaten überprüft und dann an die Service-Schicht weitergeleitet. Wenn eine Antwort von der Service-Schicht erhalten wurde, wird diese verarbeitet und dann als Antwort der Anfrage zurückgegeben. In diesem Beispiel wird das Entity aus der Service-Schicht in JSON umgewandelt.
 
 In dieser Schicht werden auch alle Fehlermeldungen, die von der Service-Schicht zurückgegeben werden in HTTP-Statuscodes umgewandelt und an an den Client zurückgegeben. 
