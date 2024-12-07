@@ -45,7 +45,8 @@ func (r *Repository) Update(entity *Entity) error {
 func (r *Repository) Delete(id int) error {
 	for i, entity := range r.entities {
 		if entity.ID == id {
-			r.entities = append(r.entities[:i], r.entities[i+1:]...)
+			r.entities = append(r.entities[:i],
+				r.entities[i+1:]...)
 			return nil
 		}
 	}
