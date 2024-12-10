@@ -1,104 +1,100 @@
-% !TEX root = main.tex
+\documentclass[12pt, titlepage, a4paper]{scrartcl}
 
-%%**************************************************************
-%%
-%% DHBW Heidenheim - Template for Bachelor Thesis
-%%
-%% Bevor usisng this template please have a look at the REAMDME.md file
-%%
-%%**************************************************************
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english, ngerman]{babel}
+\usepackage[a4paper,
+    lmargin={2.8cm},
+    rmargin={2.8cm},
+    tmargin={2.5cm},
+    bmargin={2.5cm},
+    lines={45},
+    headsep=\baselineskip,
+    footskip=\baselineskip]{geometry}
+\usepackage{graphicx}
+\usepackage{scrlayer-scrpage}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{helvet}
+\usepackage{wrapfig}
+\usepackage[numbers]{natbib}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{acronym}
 
-\input{ads/header}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\listoflistingscaption}{Textmarkenverzeichnis}
 
-\input{content/glossary}
+\setlength{\footskip}{10mm}
+
+% Kopf- und Fußzeile
+\chead{ASWE Pattern}
+\cofoot{Tim Klement \& Luis Bros}
+\rofoot{Seite \pagemark}
+\lofoot{\today}
+
+\KOMAoptions{
+   headsepline = true,
+   footsepline = true,
+   plainfootsepline = true,
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% PDF Einstellungen
+\hypersetup{
+    pdftitle={ASWE-CSR-Pattern},
+    pdfauthor={Tim Lucas Klement, Luis Bros},
+    pdfpagemode=FullScreen,
+}
+
+\captionsetup{font={sf}}
 
 \begin{document}
 
-	% Cover
-	\begin{spacing}{1}
-		\input{ads/cover}
-	\end{spacing}
-	\newpage
+\input{structure/title.tex}
+\newpage
 
-	\pagenumbering{Roman}
+% \input{structure/sperrvermerk.tex}
+% \thispagestyle{empty}
+% \newpage
 
-	% Restriction notices
-	\ifDocType{T2\_3100}{%
-		% no restricition notices for semester paper
-	}{%
-		\input{ads/restrictionNotices}
-		\newpage
-	}%
+\input{structure/erklaerung.tex}
+\thispagestyle{empty}
+\newpage
 
-	% Declaration
-	\input{ads/declaration}
-	\newpage
+\input{structure/abstract.tex}
+\thispagestyle{empty}
+\newpage
 
-	% Abstract
-	\input{content/abstract}
-	\newpage
+\listoffigures
+\listoflistings
+% \listoftables
+\thispagestyle{empty}
+\newpage
 
-        % only page number in footer
-	\pagestyle{plain}
-	
-	% space bevore chapter headline
-	\RedeclareSectionCommand[beforeskip=\chapterMargin]{chapter}
+\input{structure/acronyms.tex}
+\thispagestyle{empty}
+\newpage
 
-	% Contents
-	\begin{spacing}{1.1}
-		\begingroup
-		
-		    % set subchapter depth
-			\setcounter{tocdepth}{2}
-			
-			\tableofcontents
-			\clearpage
-		\endgroup
-	\end{spacing}
-	\newpage
+\tableofcontents
+\thispagestyle{empty}
+\newpage
 
-	% Acronyms
-	\cleardoublepage
-    \input{content/acronyms}
+\setcounter{page}{1}
 
-	% List of Figures
-	\cleardoublepage
-	\listoffigures
+\input{chapters/00_einleitung/00_Einleitung.tex}
+\input{chapters/01_aufbau/00_Aufbau.tex}
+\input{chapters/02_VorNachteile/00_VorNachteile.tex}
+\input{chapters/03_Fazit/00_Fazit.tex}
 
-	% List of Listings
-	\cleardoublepage
-	\lstlistoflistings
-	\cleardoublepage
+\input{chapters/0X_Anhang/00_Anhang.tex}
 
-	\pagenumbering{arabic}
-	
-	\pagestyle{headings}
+\newpage
+\bibliographystyle{IEEEtranN}
+\bibliography{literatur.bib}
 
-	%Content
-	\foreach \i in {01,02,03,04,05,06,07,08,09,...,99} {%
-		\edef\FileName{content/chapter/\i .tex}%
-			\IfFileExists{\FileName}{%
-				\input{\FileName}
-			}
-			{%
-%				No chapter available
-			}
-	}
-
-	\clearpage
-
-	% Bibilography
-	\cleardoublepage
-	\printbibliography
-
-	% Glossar
-	\cleardoublepage
-	\printglossary[style=altlist,title=\glossaryPhrase]
-	\input{content/glossary}
-	
-	% Appendix
-	\clearpage
-	\appendix
-	\input{content/appendix}
-	
 \end{document}
