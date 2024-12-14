@@ -2,7 +2,7 @@
 
 Die Controller-Schicht ist die oberste Schicht des Patterns und stellt die Schnittstelle zwischen der Anwendung und der Außenwelt dar. Sie ist dafür verantwortlich, externe Anfragen entgegenzunehmen und die Funktionalitäten der Anwendung bereitzustellen, beispielsweise durch eine REST-API. Der Controller verarbeitet Eingabedaten wie HTTP-Anfragen, validiert sie und gibt die Anfrage an die darunterliegende Service-Schicht weiter. Er löst somit die Aktivierung der Geschäftslogik aus und gibt die Antwort an den Client zurück.\cite{lalanda_shared_nodate}
 
-Da  die Controller-Schicht keine Geschäftslogik enthält und sich auf die Weiterleitung von Anfragen an die richtigen Services beschränkt, kann sie leicht angepasst werden. Controller können durch eine andere Implementierung ersetzt werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.\cite{lalanda_shared_nodate}
+Da die Controller-Schicht keine Geschäftslogik enthält und sich auf die Weiterleitung von Anfragen beschränkt, kann sie leicht angepasst werden. Controller können durch eine andere Implementierung ersetzt werden, ohne dass dies Auswirkungen auf die Geschäftslogik oder die Datenzugriffsebene hat.\cite{lalanda_shared_nodate}
 
 \begin{listing}[H]
 \begin{minted}[xleftmargin=20pt,linenos,frame=lines]{go}
